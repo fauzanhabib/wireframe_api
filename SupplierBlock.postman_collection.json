@@ -1,0 +1,60 @@
+{
+  "info": {
+    "name": "Supplier Block API",
+    "_postman_id": "d6b6a82c-83f0-44a6-97b4-12f89b7e8a22",
+    "description": "Postman collection for Supplier Block System (Golang + PostgreSQL)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Block Supplier",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"supplier_name\": \"ABC Supplies\",\n  \"supplier_category\": \"Raw Materials\",\n  \"reason\": \"Delayed shipments multiple times\"\n}"
+        },
+        "url": { "raw": "http://localhost:8080/suppliers/block", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["suppliers", "block"] }
+      }
+    },
+    {
+      "name": "Upload Document",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "file", "type": "file", "src": "" }
+          ]
+        },
+        "url": { "raw": "http://localhost:8080/suppliers/1/documents", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["suppliers", "1", "documents"] }
+      }
+    },
+    {
+      "name": "Change Status (Unblock)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"unblocked\",\n  \"note\": \"Supplier issues resolved\"\n}"
+        },
+        "url": { "raw": "http://localhost:8080/suppliers/1/status", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["suppliers", "1", "status"] }
+      }
+    },
+    {
+      "name": "Get Supplier History",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "http://localhost:8080/suppliers/1/history", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["suppliers", "1", "history"] }
+      }
+    }
+  ]
+}
